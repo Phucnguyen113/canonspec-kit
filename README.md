@@ -1,3 +1,28 @@
+# This repository is archived
+
+The Canonspec skills now ship from the main repository, [Phucnguyen113/canonspec](https://github.com/Phucnguyen113/canonspec). This repo is read-only and gets no more updates. The coding-workflow kit it held (a superpowers fork, later an add-on) has been retired.
+
+## Install the Canonspec skills
+
+- Claude Code: `/plugin marketplace add Phucnguyen113/canonspec`, then `/plugin install canonspec@canonspec`
+- Codex: `codex plugin marketplace add Phucnguyen113/canonspec`, then `codex plugin add canonspec@canonspec`
+- OpenCode and other agents that read a skills folder: `canonspec skills install --agent opencode --global` (or `--agent agents`), or `npx -y canonspec-sync skills install --agent opencode --global` without the full CLI
+
+## Remove the old kit
+
+Uninstall whichever name you installed (`screen-spec-agent`, `canonspec-kit`, `canonspec`, `canonspec-dev`):
+
+- Claude Code: `claude plugin uninstall <plugin>@<marketplace>` (e.g. `screen-spec-agent@screen-spec-agent`, `canonspec-dev@canonspec-kit`), then `claude plugin marketplace remove <marketplace>`
+- Codex: `codex plugin remove <plugin>@<marketplace>`, then `codex plugin marketplace remove <marketplace>`. Also delete the `canonspec` / `screen-spec` entries under `SessionStart` in `~/.codex/hooks.json`, and the folder `~/.canonspec/kit/` if it exists
+- OpenCode: remove the `…@git+https://github.com/Phucnguyen113/…` entry from `plugin` (or `plugins`) in your OpenCode config
+- In repositories where `canonspec agents-md` ran: delete the block between `<!-- canonspec:start -->` and `<!-- canonspec:end -->` in `CLAUDE.md` and `AGENTS.md`
+
+If you used upstream superpowers before installing the fork, reinstall it from [obra/superpowers](https://github.com/obra/superpowers).
+
+---
+
+*The previous README follows, kept for reference.*
+
 # Screen-spec Agent
 
 Powered by [superpowers](https://github.com/obra/superpowers) by Jesse Vincent.
